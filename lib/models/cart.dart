@@ -1,0 +1,19 @@
+import 'package:flutter/material.dart';
+import 'package:match7/models/product.dart';
+
+class Cart extends ChangeNotifier {
+  final List<Product> _items = [];
+  List<Product> get items => _items;
+  int get totalItem => _items.length;
+
+  void add(Product product) {
+    _items.add(product);
+    notifyListeners();
+  }
+
+
+  void removeAt(int index) {
+    _items.removeAt(index);
+    notifyListeners();
+  }
+}
